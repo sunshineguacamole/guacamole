@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页 | Web Resume</title>
+    <meta name="description" content="个人单页简历：照片轮播、简介与 AI 对话。" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Swiper (carousel) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <!-- Top / Hero -->
+    <header class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__left">
+          <div class="hero__badge">Web Resume · Single Page</div>
+          <h1 class="hero__title">
+            <span class="hero__name" data-resume-name>guacamole</span>
+            <span class="hero__dot" aria-hidden="true">·</span>
+            <span class="hero__role" data-resume-role>你的标语 / 角色</span>
+          </h1>
+          <p class="hero__subtitle" data-resume-tagline>
+            用更少的框架，做更干净的体验。欢迎来看看我的作品与经历。
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--ghost" href="#about">
+              <i class="fa-regular fa-id-card"></i>
+              <span>了解我</span>
+            </a>
+            <a class="btn btn--ghost" href="#gallery">
+              <i class="fa-regular fa-images"></i>
+              <span>看照片</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <button
+            id="chatTopBtn"
+            class="chat-cta"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="chatOverlay"
+          >
+            <span class="chat-cta__glow" aria-hidden="true"></span>
+            <i class="fa-solid fa-sparkles chat-cta__icon" aria-hidden="true"></i>
+            <span class="chat-cta__text">与我对话</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Photo Carousel -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">照片轮播</h2>
+            <p class="section__desc">你可以把这里换成作品截图、生活照片或项目封面。</p>
+          </div>
+
+          <div class="card card--pad">
+            <div class="swiper" id="photoSwiper" aria-label="照片轮播">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <figure class="slide">
+                    <img
+                      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80"
+                      alt="示例图片 1"
+                      loading="lazy"
+                    />
+                    <figcaption>示例 1：团队协作</figcaption>
+                  </figure>
+                </div>
+                <div class="swiper-slide">
+                  <figure class="slide">
+                    <img
+                      src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80"
+                      alt="示例图片 2"
+                      loading="lazy"
+                    />
+                    <figcaption>示例 2：编码与创作</figcaption>
+                  </figure>
+                </div>
+                <div class="swiper-slide">
+                  <figure class="slide">
+                    <img
+                      src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80"
+                      alt="示例图片 3"
+                      loading="lazy"
+                    />
+                    <figcaption>示例 3：沟通与表达</figcaption>
+                  </figure>
+                </div>
+              </div>
+
+              <div class="swiper-pagination"></div>
+              <div class="swiper-button-prev" aria-label="上一张"></div>
+              <div class="swiper-button-next" aria-label="下一张"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section__head">
+            <h2 class="section__title">个人简介</h2>
+            <p class="section__desc" data-resume-about-subtitle>
+              简洁、可靠、注重细节；喜欢把复杂问题做成好用的产品体验。
+            </p>
+          </div>
+
+          <div class="grid">
+            <div class="card card--pad">
+              <h3 class="card__title">关于我</h3>
+              <p class="card__text" data-resume-about>
+                这里放你的自我介绍：擅长方向、做过什么、正在寻找什么机会等。建议 3-6 句，清晰又有温度。
+              </p>
+              <p class="hint">
+                想了解更多？点击右上角与我的 AI 助手聊天。
+              </p>
+            </div>
+
+            <div class="card card--pad">
+              <h3 class="card__title">关键词</h3>
+              <div class="tags" id="tags"></div>
+              <div class="divider"></div>
+              <h3 class="card__title">联系方式</h3>
+              <ul class="links" id="contactLinks"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer__inner">
+          <div class="footer__left">
+            <span class="muted">© <span id="year"></span></span>
+            <span class="muted">·</span>
+            <a class="footer__link" href="#top">回到顶部</a>
+          </div>
+          <div class="footer__right" id="socialLinks"></div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Floating chat bubble (方案A) -->
+    <button
+      id="chatFab"
+      class="chat-fab"
+      type="button"
+      aria-label="打开聊天"
+      aria-haspopup="dialog"
+      aria-controls="chatOverlay"
+    >
+      <span class="chat-fab__pulse" aria-hidden="true"></span>
+      <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+      <span class="chat-fab__badge" id="chatFabBadge" aria-hidden="true">1</span>
+    </button>
+
+    <!-- Chat overlay + dialog -->
+    <div class="overlay" id="chatOverlay" hidden>
+      <div class="overlay__backdrop" data-chat-close></div>
+
+      <section
+        class="chat"
+        role="dialog"
+        aria-modal="true"
+        aria-label="AI 对话窗口"
+        aria-describedby="chatWelcome"
+      >
+        <header class="chat__header">
+          <div class="chat__who">
+            <div class="chat__avatar" aria-hidden="true">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div class="chat__meta">
+              <div class="chat__title">
+                <span id="chatAssistantName">小助手</span>
+                <span class="chat__status">
+                  <span class="dot dot--online" aria-hidden="true"></span>
+                  <span class="chat__statusText">在线</span>
+                </span>
+              </div>
+              <div class="chat__sub" id="chatSubtitle">问我关于此页面或我的经历</div>
+            </div>
+          </div>
+
+          <div class="chat__controls">
+            <button class="icon-btn" type="button" id="chatMinBtn" aria-label="最小化">
+              <i class="fa-solid fa-minus"></i>
+            </button>
+            <button class="icon-btn" type="button" data-chat-close aria-label="关闭">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="chat__body" id="chatBody" aria-live="polite">
+          <div class="chat__welcome" id="chatWelcome">
+            <div class="msg msg--ai">
+              <div class="msg__avatar" aria-hidden="true">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="msg__bubble">
+                <div class="msg__text" id="chatWelcomeText">
+                  你好！我是你的 AI 助手，很高兴与你交流。你可以问我关于“这位主人”的任何问题，或者随便聊聊。
+                </div>
+                <div class="msg__time" id="chatWelcomeTime"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat__messages" id="chatMessages"></div>
+
+          <div class="typing" id="typing" hidden>
+            <div class="msg msg--ai">
+              <div class="msg__avatar" aria-hidden="true">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+              <div class="msg__bubble msg__bubble--typing" aria-label="AI 正在输入">
+                <span class="dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="chat__footer">
+          <div class="chat__tools">
+            <button class="tool-btn" type="button" id="chatClearBtn" title="清空对话">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+
+          <form class="chat__form" id="chatForm" autocomplete="off">
+            <textarea
+              id="chatInput"
+              class="chat__input"
+              rows="1"
+              placeholder="问我任何问题..."
+              aria-label="输入消息"
+            ></textarea>
+            <button id="chatSendBtn" class="send-btn" type="submit" disabled>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="chat__note muted">
+            纯前端演示：默认使用本地“简历知识库”回复（无需后端）。
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
+
